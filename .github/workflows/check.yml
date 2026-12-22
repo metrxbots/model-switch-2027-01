@@ -1,0 +1,22 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python tests/test_harness.py
+      - name: Decoys, and agreement with BFCL's own checker
+        if: hashFiles('data/items.json') != ''
+        run: |
+          python check_scorers.py data/items.json
+          curl -sSfL -o /tmp/ast_checker.py https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/ast_eval/ast_checker.py
+          python compare_with_bfcl.py /tmp/ast_checker.py data/items.json

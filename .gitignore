@@ -1,0 +1,8 @@
+__pycache__/
+downloads/
+dry/
+spend.jsonl
+ast_checker.py
+requests.jsonl
+baseline.jsonl
+*.spend
