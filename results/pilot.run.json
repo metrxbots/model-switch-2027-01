@@ -1,0 +1,10 @@
+{
+ "stub": false,
+ "sha256": {
+  "arms.py": "38f398b970c6cd8fb01c1a396cb039a5711d2d89201994069727eb325464834c",
+  "client.py": "b347ca669c3d6040e9a016a33ba49b99a96d0b53a4ab9abd608ae2ceec715f92",
+  "scorers.py": "d77c373dcb0621f007e3cc767e0ba854ab7952f6306be4af5d89987aba9e082e",
+  "slots.py": "397ab28b804104849f5dc1a21f620ad17f58693ebd06cdd45bb6e0edc80eb69c",
+  "items.json": "13a6b599fd4beb087c7cd6bf2acb421a4f8636fb28eb874fc26e1401804e1327"
+ }
+}

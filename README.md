@@ -4,8 +4,8 @@ OpenAI shuts down `gpt-4o-mini` and `gpt-4.1-mini` on 2027-01-14 and names `gpt-
 tests that swap on three public tasks that code can grade: sorting messages, pulling out values, and filling in tool-call
 arguments.
 
-**Status: not run yet.** The plan, the margin and the stop rules are in [PREREGISTRATION.md](PREREGISTRATION.md) and were
-published before the first call.
+**Status: pilot done, main run not started.** There are no results yet. The plan, the margin and the stop rules are in
+[PREREGISTRATION.md](PREREGISTRATION.md) and were published before the first call. The pilot answers are in `results/`.
 
 ## Save your own baseline first
 

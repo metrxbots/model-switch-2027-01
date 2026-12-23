@@ -1,6 +1,7 @@
 # Preregistration: replacing gpt-4o-mini and gpt-4.1-mini with gpt-6-luna
 
-Status: commit 1 of 2. No model has been called and nothing has been spent. This plan is frozen by two public commits:
+Status: commit 2 of 2. The pilot has run and its answers are published. The main run has not started. What this commit
+adds is under [Commit 2](#commit-2-after-the-pilot). This plan is frozen by two public commits:
 
 1. **Before the pilot:** everything in this file.
 2. **Before the main run:** the final prompts, any prompt change made after the pilot with its reason (one revision at
@@ -195,6 +196,32 @@ kinds of error. It does not prove the references are right.
 | Main items (all the rest)     | none by us; same caveat                                 | read once, after the last call of the main run is stored |
 
 Prompts may be corrected for format faults on pilot items, equally for all arms, before commit 2. Not after.
+
+## Commit 2, after the pilot
+
+- **Pilot:** 1,100 calls on 2026-12-22, all answered with status 200 on the first try. The answers are in
+  `results/pilot.jsonl`. No pass rate was computed.
+- **Prompts:** final, and unchanged since commit 1. There was no format fault, so the one allowed revision is not used.
+  The exact requests are built by `arms.py`. Two tool-call replies, one from old A and one from new, were text with no
+  call. The plan already counts that as a wrong answer, so it is not a reason to change a prompt.
+- **Removed items:** the five tool items listed under Tasks, and no others.
+- **Final item counts:** 2,980 classification, 2,866 extraction and 1,806 tool-call items. With the repeats and the
+  default arm that is 37,802 calls.
+- **Price:** the main run is projected at $6.68, with every input token at the model's dearest input price. The pilot
+  took $0.19 by the same rule. The total is under the $25 line.
+- **Power table.** Only the share of pilot items where the two models disagree comes from the pilot, and 100 items give a
+  rough share.
+
+| Comparison    | Task           | Items | Disagree | Half-width | Chance the lower end clears -3 if the true difference is 0 | If it is -1 |
+| ------------- | -------------- | ----- | -------- | ---------- | ---------------------------------------------------------- | ----------- |
+| new and old A | Classification | 2,980 | 16%      | 1.9 points | 93%                                                        | 54%         |
+| new and old A | Extraction     | 2,866 | 25%      | 2.5 points | 72%                                                        | 31%         |
+| new and old A | Tool calls     | 1,806 | 20%      | 2.8 points | 58%                                                        | 23%         |
+| new and old B | Classification | 2,980 | 10%      | 1.5 points | 99%                                                        | 79%         |
+| new and old B | Extraction     | 2,866 | 17%      | 2.0 points | 90%                                                        | 48%         |
+| new and old B | Tool calls     | 1,806 | 19%      | 2.7 points | 61%                                                        | 25%         |
+
+`not decided` is a likely outcome on tool calls even if the models are equally good.
 
 ## Who ran this
 
